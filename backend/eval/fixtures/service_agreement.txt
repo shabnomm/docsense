@@ -1,0 +1,49 @@
+MASTER SERVICES AGREEMENT
+
+This Master Services Agreement ("Agreement") is entered into on 1 March 2025 between Harbourline Analytics Ltd. ("Provider") and Westmere Retail Group ("Client"). This is a synthetic document created for evaluation purposes only.
+
+1. TERM AND RENEWAL
+
+1.1 The Agreement begins on 1 March 2025 and continues for an initial term of twenty-four (24) months, ending on 28 February 2027.
+
+1.2 The Agreement renews automatically for successive twelve (12) month periods unless either party gives written notice of non-renewal at least ninety (90) days before the end of the then-current term.
+
+2. FEES AND PAYMENT
+
+2.1 Client shall pay a monthly platform fee of USD 4,500, invoiced on the first business day of each month.
+
+2.2 Invoices are payable within thirty (30) days of the invoice date. Late payments accrue interest at 1.5% per month on the outstanding balance.
+
+2.3 Provider may increase fees once per contract year by no more than 5%, with sixty (60) days' written notice.
+
+3. SERVICE LEVELS
+
+3.1 Provider guarantees 99.5% monthly uptime for the hosted platform, excluding scheduled maintenance announced at least 48 hours in advance.
+
+3.2 If monthly uptime falls below 99.5%, Client receives a service credit of 10% of that month's platform fee. If uptime falls below 98%, the credit increases to 25%.
+
+3.3 Priority 1 incidents receive a first response within one (1) hour, twenty-four hours a day, seven days a week.
+
+4. DATA PROTECTION
+
+4.1 Provider processes Client data only on documented instructions from Client and stores all production data in data centres located in the European Union.
+
+4.2 Provider shall notify Client of any personal data breach without undue delay and in any case within forty-eight (48) hours of becoming aware of it.
+
+4.3 On termination, Provider shall delete or return all Client data within thirty (30) days, at Client's choice.
+
+5. LIABILITY
+
+5.1 Each party's total aggregate liability under this Agreement is capped at the total fees paid by Client in the twelve (12) months preceding the claim.
+
+5.2 The cap does not apply to breaches of confidentiality, data protection obligations, or either party's indemnity obligations.
+
+6. TERMINATION
+
+6.1 Either party may terminate for material breach if the breach is not cured within thirty (30) days of written notice.
+
+6.2 Client may terminate for convenience on one hundred and twenty (120) days' written notice, subject to an early termination fee equal to three (3) months of platform fees.
+
+7. GOVERNING LAW
+
+7.1 This Agreement is governed by the laws of England and Wales, and the courts of London have exclusive jurisdiction.

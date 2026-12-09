@@ -58,7 +58,7 @@ export default function Sidebar() {
       <div className="p-4 border-t border-brand-500/40">
         <div className="text-xs text-brand-200/70">
           <div className="font-medium text-brand-200">DocSense v1.0</div>
-          <div>Demo · PDF · DOCX · CSV</div>
+          <div>PDF · DOCX · CSV</div>
         </div>
       </div>
     </aside>

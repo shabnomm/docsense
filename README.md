@@ -1,6 +1,6 @@
 # DocSense — Document Intelligence Platform
 
-> Upload PDFs, DOCX, and CSV files. Ask questions in plain English. Get cited answers instantly.
+> Upload PDF, DOCX, and CSV files. Ask questions in plain English. Get answers that cite the source chunks they came from.
 
 ---
 
@@ -10,7 +10,7 @@
 |---|---|
 | **Multi-format Upload** | PDF, DOCX, CSV — drag & drop |
 | **Semantic Q&A** | Natural language questions answered from document content |
-| **Source Citations** | Every answer references exact page, clause, or row |
+| **Source Citations** | Answers cite retrieved chunks inline as `[Source N]`, with page (PDF) or row (CSV) |
 | **Auto Summary** | TL;DR generated on upload |
 | **Multi-doc Cross-ref** | Query across multiple docs simultaneously |
 | **Smart Alerts** | Deadline & expiry extraction from contracts |
@@ -36,8 +36,8 @@
                                                        │
                                         ┌──────────────┴───────────────┐
                                         │                              │
-                                   FAISS Index                   OpenAI API
-                                   (local disk)              (Embeddings + Chat)
+                          FAISS Index + MiniLM embeddings         Groq API
+                                (local disk / local CPU)         (Chat completions)
 ```
 
 ---
@@ -46,7 +46,8 @@
 
 - **Node.js** 18+
 - **Python** 3.10+
-- **OpenAI API Key** — get one at https://platform.openai.com/api-keys
+- **Groq API key** — get one at https://console.groq.com/keys
+- About 100 MB of disk for the local embedding model (`all-MiniLM-L6-v2`, downloaded on first run)
 
 ---
 
@@ -55,7 +56,7 @@
 ### 1. Clone / Download the project
 
 ```bash
-git clone https://github.com/your-username/docsense.git
+git clone https://github.com/shabnomm/docsense.git
 cd docsense
 ```
 
@@ -73,7 +74,7 @@ source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
 cp .env.example .env
-# → Open .env and set OPENAI_API_KEY=sk-your-key-here
+# → Open .env and set GROQ_API_KEY=gsk-your-key-here
 
 mkdir -p uploads vector_store
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
@@ -128,7 +129,7 @@ When prompted:
    - **Build Command:** `pip install -r requirements.txt`
    - **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
 4. Add environment variables:
-   - `OPENAI_API_KEY` = your key
+   - `GROQ_API_KEY` = your key
    - `ALLOWED_ORIGINS` = your Vercel URL
 
 ---
@@ -152,7 +153,7 @@ docsense/
 │   └── services/
 │       ├── parser.py             # PDF / DOCX / CSV parsing
 │       ├── vector_store.py       # FAISS index build & search
-│       ├── llm.py                # OpenAI Q&A, summary, anomaly
+│       ├── llm.py                # Groq LLM: Q&A, summary, alerts, anomalies
 │       └── store.py              # In-memory document registry
 │
 └── frontend/
@@ -189,21 +190,21 @@ docsense/
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `OPENAI_API_KEY` | ✅ Yes | — | Your OpenAI API key |
-| `OPENAI_MODEL` | No | `gpt-4o-mini` | Model to use for Q&A |
+| `GROQ_API_KEY` | Yes | — | Your Groq API key |
+| `GROQ_MODEL` | No | `openai/gpt-oss-120b` | Groq chat model used for Q&A, summaries, alerts and anomalies |
 | `ALLOWED_ORIGINS` | No | `http://localhost:3000` | Comma-separated CORS origins |
 | `UPLOAD_DIR` | No | `./uploads` | Where to store uploaded files |
 | `VECTOR_DIR` | No | `./vector_store` | Where to store FAISS indexes |
 | `MAX_UPLOAD_MB` | No | `20` | Max file size in MB |
-| `CHUNK_SIZE` | No | `800` | Text chunk size for embedding |
-| `CHUNK_OVERLAP` | No | `100` | Overlap between chunks |
+| `CHUNK_SIZE` | No | `800` | Text chunk size in characters |
+| `CHUNK_OVERLAP` | No | `100` | Overlap between chunks in characters |
 | `TOP_K_RESULTS` | No | `5` | Number of chunks to retrieve per query |
 
 ### Frontend `.env.local`
 
 | Variable | Required | Description |
 |---|---|---|
-| `NEXT_PUBLIC_API_URL` | ✅ Yes | URL of the FastAPI backend |
+| `NEXT_PUBLIC_API_URL` | Yes | URL of the FastAPI backend |
 
 ---
 
@@ -217,10 +218,10 @@ User uploads file
   (PDF→text, DOCX→paragraphs, CSV→row groups)
        │
        ▼
-  Split into chunks (800 tokens, 100 overlap)
+  Split into chunks (800 characters, 100 overlap)
        │
        ▼
-  Embed with OpenAI text-embedding-3-small
+  Embed locally with sentence-transformers all-MiniLM-L6-v2
        │
        ▼
   Store in FAISS index (one per document)
@@ -248,7 +249,7 @@ User uploads file
 
 ---
 
-## Demo Use Cases to Show Clients
+## Example Use Cases
 
 ### Legal / Contracts
 1. Upload a contract PDF
@@ -265,6 +266,25 @@ User uploads file
 1. Upload two contracts
 2. In **Ask Docs**, select both
 3. Ask: *"What are the differences in payment terms between the two agreements?"*
+
+---
+
+## Evaluation
+
+`backend/eval/` measures the RAG pipeline with the same splitter settings, embedding model and FAISS search the API uses.
+
+- **Fixture:** a synthetic master services agreement (`eval/fixtures/service_agreement.txt`) with 12 answerable questions and 1 unanswerable question (`eval/questions.json`). Each answerable question names the exact evidence span that must be retrieved.
+- **Retrieval metrics:** hit@1, hit@k and MRR (rank of the first chunk containing the evidence span).
+- **Answer checks (optional, needs `GROQ_API_KEY`):** answer cites at least one source, every `[Source N]` is in range, at least one cited chunk contains the evidence, expected facts appear in the answer, and the unanswerable question is declined.
+
+```bash
+cd backend
+python -m eval.run_eval              # retrieval only, no API key needed
+python -m eval.run_eval --with-llm   # adds answer and citation checks
+pip install pytest && python -m pytest tests   # unit tests for the metric functions
+```
+
+Results are written to `backend/eval/results/latest.json` (git-ignored). The fixture is intentionally small; add your own documents and question sets to the same format for a meaningful benchmark.
 
 ---
 
@@ -287,8 +307,8 @@ User uploads file
 |---|---|
 | Frontend | Next.js 14, Tailwind CSS, React Query |
 | Backend | FastAPI, Python 3.10+ |
-| AI / LLM | LangChain, OpenAI GPT-4o-mini |
-| Embeddings | OpenAI text-embedding-3-small |
+| AI / LLM | Groq (default `openai/gpt-oss-120b`), LangChain text splitter |
+| Embeddings | sentence-transformers `all-MiniLM-L6-v2` (local, 384-dim) |
 | Vector Search | FAISS (local) |
 | Document Parsing | pypdf, python-docx, pandas |
 | Deploy (FE) | Vercel |

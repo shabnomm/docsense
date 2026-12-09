@@ -3,7 +3,7 @@ from functools import lru_cache
 
 class Settings(BaseSettings):
     groq_api_key: str
-    groq_model: str = "llama3-70b-8192"
+    groq_model: str = "openai/gpt-oss-120b"  # llama3-70b-8192 was retired by Groq on 2025-08-30
     allowed_origins: str = "http://localhost:3000"
     upload_dir: str = "./uploads"
     vector_dir: str = "./vector_store"
