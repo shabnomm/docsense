@@ -28,7 +28,7 @@ if [ ! -f ".env" ]; then
   echo "⚙️  Creating .env from example..."
   cp .env.example .env
   echo ""
-  echo "⚠️  IMPORTANT: Open .env and set your OPENAI_API_KEY before continuing."
+  echo "⚠️  IMPORTANT: Open .env and set your GROQ_API_KEY before continuing."
   echo "   Then run this script again."
   exit 1
 fi

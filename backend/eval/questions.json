@@ -1,0 +1,15 @@
+[
+  {"id": "q01", "question": "How long is the initial term of the agreement?", "evidence": "initial term of twenty-four (24) months", "answer_keywords": ["24"]},
+  {"id": "q02", "question": "How much notice is needed to stop the contract from auto-renewing?", "evidence": "at least ninety (90) days before the end", "answer_keywords": ["90"]},
+  {"id": "q03", "question": "What is the monthly platform fee?", "evidence": "monthly platform fee of USD 4,500", "answer_keywords": ["4,500"]},
+  {"id": "q04", "question": "When are invoices due and what happens if payment is late?", "evidence": "Late payments accrue interest at 1.5% per month", "answer_keywords": ["30", "1.5%"]},
+  {"id": "q05", "question": "How much can the provider raise prices each year?", "evidence": "no more than 5%", "answer_keywords": ["5%"]},
+  {"id": "q06", "question": "What uptime does the provider guarantee?", "evidence": "guarantees 99.5% monthly uptime", "answer_keywords": ["99.5%"]},
+  {"id": "q07", "question": "What compensation does the client get if uptime drops below 98%?", "evidence": "the credit increases to 25%", "answer_keywords": ["25%"]},
+  {"id": "q08", "question": "How quickly must a data breach be reported to the client?", "evidence": "within forty-eight (48) hours of becoming aware", "answer_keywords": ["48"]},
+  {"id": "q09", "question": "Where is production data stored?", "evidence": "data centres located in the European Union", "answer_keywords": ["European Union"]},
+  {"id": "q10", "question": "What is the liability cap?", "evidence": "capped at the total fees paid by Client in the twelve (12) months", "answer_keywords": ["12"]},
+  {"id": "q11", "question": "Can the client exit early without cause, and at what cost?", "evidence": "early termination fee equal to three (3) months of platform fees", "answer_keywords": ["120", "three"]},
+  {"id": "q12", "question": "Which country's law governs the contract?", "evidence": "laws of England and Wales", "answer_keywords": ["England"]},
+  {"id": "q13", "question": "What is the provider's office address?", "evidence": null, "answer_keywords": [], "unanswerable": true}
+]
